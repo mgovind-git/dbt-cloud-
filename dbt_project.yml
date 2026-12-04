@@ -1,0 +1,34 @@
+# dbt project configuration for the Teradata-to-dbt migration POC.
+#
+# IMPORTANT: no credentials live in this file. The host, HTTP path, personal
+# access token and default catalog are configured in dbt Cloud's Databricks
+# connection (or in profiles.yml outside this repo when running locally).
+
+name: 'teradata_dbt_poc'
+version: '1.0.0'
+config-version: 2
+
+# Must match the profile name in profiles.yml (local) or the dbt Cloud
+# Databricks connection (dbt Cloud ignores profiles.yml and uses its own
+# connection settings instead).
+profile: 'teradata_dbt_poc'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Materialization configuration per folder:
+#   staging       -> tables (Delta)
+#   intermediate  -> views (Databricks SQL views)
+#   marts         -> tables (Delta)
+models:
+  teradata_dbt_poc:
+    staging:
+      +materialized: table
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

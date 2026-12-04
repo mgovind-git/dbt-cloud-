@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: sales
+    description: >
+      Raw retail sales data landed in Databricks. The catalog is intentionally
+      NOT hardcoded here: when omitted, dbt resolves it from the default catalog
+      configured in the Databricks connection (dbt Cloud) or in profiles.yml
+      (local), keeping the project portable across dev / test / prod targets.
+    schema: bronze
+    tables:
+      - name: source_sales
+        description: "Raw sales transactions used as the entry point of the POC DAG."
+        columns:
+          - name: sale_id
+            description: "Unique identifier of the sales transaction."
+          - name: product_id
+            description: "Identifier of the product sold."
+          - name: product_name
+            description: "Human-readable product name."
+          - name: category
+            description: "Product category (e.g. Footwear, Fitness, Apparel, Electronics, Beauty)."
+          - name: quantity
+            description: "Number of units sold."
+          - name: unit_price
+            description: "Price per unit."
+          - name: gender
+            description: "Gender of the buyer (Male / Female)."
+          - name: load_date
+            description: "Load timestamp of the record."
