@@ -35,6 +35,6 @@ select
     gender,
     quantity,
     unit_price,
-    quantity * unit_price as gross_amount,
+    quantity * unit_price * 0.90 as gross_amount,
     load_date
 from source_sales
