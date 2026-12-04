@@ -10,12 +10,13 @@
 --
 -- Scenario E modifies this aggregation logic; see README.md, Scenario E.
 
-select
+SELECT
     category,
     gender,
-    sum(quantity)      as total_quantity,
-    sum(gross_amount)  as total_sales
-from {{ ref('table_1') }}
-group by
+    SUM(quantity) AS total_quantity,
+    SUM(gross_amount) AS total_sales
+FROM {{ ref('table_1') }}
+WHERE category <> 'Fitness'
+GROUP BY
     category,
     gender
