@@ -36,5 +36,6 @@ select
     quantity,
     unit_price,
     quantity * unit_price * 0.90 as gross_amount,
-    load_date
+    load_date,
+    CURRENT_TIMESTAMP() AS dbt_updated_at
 from source_sales

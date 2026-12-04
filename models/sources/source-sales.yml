@@ -33,3 +33,14 @@ sources:
             description: "Gender of the buyer (Male / Female)."
           - name: load_date
             description: "Load timestamp of the record."
+
+models:
+  - name: table_1
+    config:
+      freshness:
+        warn_after:
+          count: 5
+          period: minute
+        error_after:
+          count: 10
+          period: minute
