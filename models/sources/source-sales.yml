@@ -14,8 +14,8 @@ sources:
         config:
           loaded_at_field: load_date
           freshness:
-            warn_after: {count: 24, period: hour}
-            error_after: {count: 48, period: hour}
+            warn_after: {count: 05, period: minute}
+            error_after: {count: 10, period: minute}
         columns:
           - name: sale_id
             description: "Unique identifier of the sales transaction."
